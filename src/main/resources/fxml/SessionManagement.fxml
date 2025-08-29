@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox spacing="20.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.controller.SessionManagementController">
+   <children>
+      <!-- Header -->
+      <HBox alignment="CENTER_LEFT" spacing="20.0">
+         <children>
+            <Text styleClass="content-title" text="Session Management" />
+            <Region HBox.hgrow="ALWAYS" />
+            <ComboBox fx:id="filterComboBox" promptText="Filter by status" />
+            <Button onAction="#handleAddSession" styleClass="primary-button" text="➕ Schedule Session" />
+         </children>
+      </HBox>
+      
+      <!-- Quick Stats -->
+      <HBox spacing="20.0">
+         <children>
+            <VBox styleClass="stat-card" spacing="10.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Text fx:id="totalSessionsText" styleClass="stat-number" text="0" />
+                  <Text styleClass="stat-label" text="Total Sessions" />
+               </children>
+            </VBox>
+            <VBox styleClass="stat-card" spacing="10.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Text fx:id="scheduledSessionsText" styleClass="stat-number" text="0" />
+                  <Text styleClass="stat-label" text="Scheduled" />
+               </children>
+            </VBox>
+            <VBox styleClass="stat-card" spacing="10.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Text fx:id="completedSessionsText" styleClass="stat-number" text="0" />
+                  <Text styleClass="stat-label" text="Completed" />
+               </children>
+            </VBox>
+            <VBox styleClass="stat-card" spacing="10.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Text fx:id="totalRevenueText" styleClass="stat-number" text="\$0" />
+                  <Text styleClass="stat-label" text="Total Revenue" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      
+      <!-- Sessions Table -->
+      <VBox styleClass="card" spacing="0.0">
+         <children>
+            <HBox styleClass="card-header">
+               <children>
+                  <Text styleClass="card-title" text="All Sessions" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button onAction="#handleRefresh" styleClass="secondary-button" text="🔄 Refresh" />
+               </children>
+            </HBox>
+            <VBox styleClass="card-body">
+               <children>
+                  <TableView fx:id="sessionsTable" prefHeight="450.0">
+                     <columns>
+                        <TableColumn fx:id="sessionIdCol" prefWidth="60.0" text="ID" />
+                        <TableColumn fx:id="sessionDateCol" prefWidth="100.0" text="Date" />
+                        <TableColumn fx:id="sessionTimeCol" prefWidth="120.0" text="Time" />
+                        <TableColumn fx:id="sessionCoachCol" prefWidth="120.0" text="Coach" />
+                        <TableColumn fx:id="sessionClientCol" prefWidth="120.0" text="Client" />
+                        <TableColumn fx:id="sessionPriceCol" prefWidth="80.0" text="Price" />
+                        <TableColumn fx:id="sessionStatusCol" prefWidth="90.0" text="Status" />
+                        <TableColumn fx:id="sessionNotesCol" prefWidth="150.0" text="Notes" />
+                        <TableColumn fx:id="actionsCol" prefWidth="200.0" text="Actions" />
+                     </columns>
+                  </TableView>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </children>
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+</VBox>
+

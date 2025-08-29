@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox spacing="20.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.controller.ReportsController">
+   <children>
+      <Text styleClass="content-title" text="Reports &amp; Analytics" />
+      
+      <!-- Filter Section -->
+      <VBox styleClass="card" spacing="0.0">
+         <children>
+            <HBox styleClass="card-header">
+               <children>
+                  <Text styleClass="card-title" text="Generate Report" />
+               </children>
+            </HBox>
+            <VBox styleClass="card-body" spacing="20.0">
+               <children>
+                  <!-- Report Type Selection -->
+                  <HBox spacing="20.0" alignment="CENTER_LEFT">
+                     <children>
+                        <Label styleClass="field-label" text="Report Type:" />
+                        <RadioButton fx:id="coachReportRadio" text="Coach Report" selected="true" />
+                        <RadioButton fx:id="clientReportRadio" text="Client Report" />
+                     </children>
+                  </HBox>
+                  
+                  <!-- Person Selection -->
+                  <HBox spacing="15.0" alignment="CENTER_LEFT">
+                     <children>
+                        <Label fx:id="personLabel" styleClass="field-label" text="Select Coach:" />
+                        <ComboBox fx:id="personComboBox" promptText="Select a coach..." minWidth="250.0" />
+                     </children>
+                  </HBox>
+                  
+                  <!-- Date Range Selection -->
+                  <HBox spacing="15.0" alignment="CENTER_LEFT">
+                     <children>
+                        <Label styleClass="field-label" text="From Date:" />
+                        <DatePicker fx:id="fromDatePicker" />
+                        <Label styleClass="field-label" text="To Date:" />
+                        <DatePicker fx:id="toDatePicker" />
+                     </children>
+                  </HBox>
+                  
+                  <!-- Generate and Export Buttons -->
+                  <HBox spacing="15.0" alignment="CENTER_LEFT">
+                     <children>
+                        <Button fx:id="generateReportButton" onAction="#handleGenerateAndShowReport" styleClass="primary-button" text="📊 Generate &amp; View Report" />
+                        <Button fx:id="exportReportButton" onAction="#handleExportToPDF" styleClass="secondary-button" text="📄 Export to PDF" visible="false" />
+                     </children>
+                  </HBox>
+                  
+                  <!-- Instructions -->
+                  <Label styleClass="field-label" text="Click 'Generate &amp; View Report' to open the report in a new window with export options." wrapText="true" />
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </children>
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+</VBox>
+

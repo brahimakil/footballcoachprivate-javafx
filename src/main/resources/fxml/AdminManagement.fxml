@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox spacing="20.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.controller.AdminManagementController">
+   <children>
+      <!-- Header -->
+      <HBox alignment="CENTER_LEFT" spacing="20.0">
+         <children>
+            <Text styleClass="content-title" text="Admin Management" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button onAction="#handleAddAdmin" styleClass="primary-button" text="➕ Add Admin" />
+         </children>
+      </HBox>
+      
+      <!-- Admins Table -->
+      <VBox styleClass="card" spacing="0.0">
+         <children>
+            <HBox styleClass="card-header">
+               <children>
+                  <Text styleClass="card-title" text="All Administrators" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button onAction="#handleRefresh" styleClass="secondary-button" text="🔄 Refresh" />
+               </children>
+            </HBox>
+            <VBox styleClass="card-body">
+               <children>
+                  <TableView fx:id="adminsTable" prefHeight="400.0">
+                     <columns>
+                        <TableColumn fx:id="adminIdCol" prefWidth="80.0" text="ID" />
+                        <TableColumn fx:id="adminUsernameCol" prefWidth="150.0" text="Username" />
+                        <TableColumn fx:id="adminFullNameCol" prefWidth="200.0" text="Full Name" />
+                        <TableColumn fx:id="adminCreatedAtCol" prefWidth="150.0" text="Created At" />
+                        <TableColumn fx:id="actionsCol" prefWidth="150.0" text="Actions" />
+                     </columns>
+                  </TableView>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </children>
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+</VBox>
+

@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.chart.*?>
+
+<BorderPane prefHeight="700.0" prefWidth="1200.0" styleClass="dashboard-container" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.controller.DashboardController">
+   <left>
+      <VBox prefWidth="250.0" styleClass="sidebar" BorderPane.alignment="CENTER">
+         <children>
+            <!-- Sidebar Header -->
+            <VBox styleClass="sidebar-header">
+               <children>
+                  <Text styleClass="sidebar-title" text="Football Coaching" />
+                  <Text fill="#bdc3c7" text="Admin Panel" />
+               </children>
+            </VBox>
+            
+            <!-- Navigation Menu -->
+            <VBox spacing="2.0">
+               <children>
+                  <Button fx:id="dashboardBtn" maxWidth="1.7976931348623157E308" onAction="#showDashboard" styleClass="sidebar-button" text="📊 Dashboard" />
+                  <Button fx:id="coachesBtn" maxWidth="1.7976931348623157E308" onAction="#showCoaches" styleClass="sidebar-button" text="👨‍🏫 Coaches" />
+                  <Button fx:id="clientsBtn" maxWidth="1.7976931348623157E308" onAction="#showClients" styleClass="sidebar-button" text="👥 Clients" />
+                  <Button fx:id="sessionsBtn" maxWidth="1.7976931348623157E308" onAction="#showSessions" styleClass="sidebar-button" text="📅 Sessions" />
+                  <Button fx:id="reportsBtn" maxWidth="1.7976931348623157E308" onAction="#showReports" styleClass="sidebar-button" text="📈 Reports" />
+                  <Button fx:id="aiHelperBtn" maxWidth="1.7976931348623157E308" onAction="#showAIHelper" styleClass="sidebar-button" text="🤖 AI Helper" />
+                  <Button fx:id="adminsBtn" maxWidth="1.7976931348623157E308" onAction="#showAdmins" styleClass="sidebar-button" text="👤 Admins" />
+               </children>
+               <padding>
+                  <Insets top="10.0" />
+               </padding>
+            </VBox>
+            
+            <!-- Bottom Section -->
+            <Region VBox.vgrow="ALWAYS" />
+            <VBox spacing="5.0">
+               <children>
+                  <Label fx:id="currentUserLabel" styleClass="sidebar-button" text="Logged in as: Admin" />
+                  <Button maxWidth="1.7976931348623157E308" onAction="#handleLogout" styleClass="sidebar-button" text="🚪 Logout" />
+               </children>
+               <padding>
+                  <Insets bottom="20.0" left="10.0" right="10.0" top="10.0" />
+               </padding>
+            </VBox>
+         </children>
+      </VBox>
+   </left>
+   
+   <center>
+      <!-- Content Area with Scroll -->
+      <StackPane fx:id="contentArea" styleClass="content-area" BorderPane.alignment="CENTER">
+         <!-- Dashboard Content - Now Scrollable -->
+         <ScrollPane fitToWidth="true" styleClass="dashboard-scroll">
+            <content>
+               <VBox fx:id="dashboardContent" spacing="30.0">
+                  <children>
+                     <Text styleClass="content-title" text="Dashboard Overview" />
+                     
+                     <!-- Statistics Cards -->
+                     <HBox spacing="20.0">
+                        <children>
+                           <VBox styleClass="stat-card" spacing="10.0" HBox.hgrow="ALWAYS">
+                              <children>
+                                 <Text fx:id="totalCoachesLabel" styleClass="stat-number" text="0" />
+                                 <Text styleClass="stat-label" text="Total Coaches" />
+                              </children>
+                           </VBox>
+                           <VBox styleClass="stat-card" spacing="10.0" HBox.hgrow="ALWAYS">
+                              <children>
+                                 <Text fx:id="totalClientsLabel" styleClass="stat-number" text="0" />
+                                 <Text styleClass="stat-label" text="Total Clients" />
+                              </children>
+                           </VBox>
+                           <VBox styleClass="stat-card" spacing="10.0" HBox.hgrow="ALWAYS">
+                              <children>
+                                 <Text fx:id="totalSessionsLabel" styleClass="stat-number" text="0" />
+                                 <Text styleClass="stat-label" text="This Month's Sessions" />
+                              </children>
+                           </VBox>
+                           <VBox styleClass="stat-card" spacing="10.0" HBox.hgrow="ALWAYS">
+                              <children>
+                                 <Text fx:id="totalRevenueLabel" styleClass="stat-number" text="\$0" />
+                                 <Text styleClass="stat-label" text="This Month's Revenue" />
+                              </children>
+                           </VBox>
+                        </children>
+                     </HBox>
+                     
+                     <!-- Charts Section -->
+                     <HBox spacing="30.0">
+                        <children>
+                           <!-- Pie Chart - Session Status Distribution -->
+                           <VBox styleClass="card" spacing="0.0" HBox.hgrow="ALWAYS">
+                              <children>
+                                 <HBox styleClass="card-header">
+                                    <children>
+                                       <Text styleClass="card-title" text="Session Status Distribution" />
+                                    </children>
+                                 </HBox>
+                                 <VBox styleClass="card-body">
+                                    <children>
+                                       <PieChart fx:id="sessionStatusPieChart" prefHeight="300.0" />
+                                    </children>
+                                 </VBox>
+                              </children>
+                           </VBox>
+                           
+                           <!-- Bar Chart - Monthly Revenue -->
+                           <VBox styleClass="card" spacing="0.0" HBox.hgrow="ALWAYS">
+                              <children>
+                                 <HBox styleClass="card-header">
+                                    <children>
+                                       <Text styleClass="card-title" text="Monthly Revenue (Last 6 Months)" />
+                                    </children>
+                                 </HBox>
+                                 <VBox styleClass="card-body">
+                                    <children>
+                                       <BarChart fx:id="monthlyRevenueBarChart" prefHeight="300.0">
+                                          <xAxis>
+                                             <CategoryAxis fx:id="monthAxis" />
+                                          </xAxis>
+                                          <yAxis>
+                                             <NumberAxis fx:id="revenueAxis" label="Revenue ($)" />
+                                          </yAxis>
+                                       </BarChart>
+                                    </children>
+                                 </VBox>
+                              </children>
+                           </VBox>
+                        </children>
+                     </HBox>
+                     
+                     <!-- Recent Sessions Table -->
+                     <VBox styleClass="card" spacing="0.0">
+                        <children>
+                           <HBox styleClass="card-header">
+                              <children>
+                                 <Text styleClass="card-title" text="Recent Sessions" />
+                              </children>
+                           </HBox>
+                           <VBox styleClass="card-body">
+                              <children>
+                                 <TableView fx:id="recentSessionsTable" prefHeight="350.0">
+                                    <columns>
+                                       <TableColumn fx:id="sessionDateCol" prefWidth="120.0" text="Date" />
+                                       <TableColumn fx:id="sessionTimeCol" prefWidth="100.0" text="Time" />
+                                       <TableColumn fx:id="sessionCoachCol" prefWidth="150.0" text="Coach" />
+                                       <TableColumn fx:id="sessionClientCol" prefWidth="150.0" text="Client" />
+                                       <TableColumn fx:id="sessionPriceCol" prefWidth="100.0" text="Price" />
+                                       <TableColumn fx:id="sessionStatusCol" prefWidth="100.0" text="Status" />
+                                    </columns>
+                                 </TableView>
+                              </children>
+                           </VBox>
+                        </children>
+                     </VBox>
+                  </children>
+                  <padding>
+                     <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+                  </padding>
+               </VBox>
+            </content>
+         </ScrollPane>
+      </StackPane>
+   </center>
+</BorderPane>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox spacing="20.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.controller.AIHelperController">
+   <children>
+      <!-- Header -->
+      <HBox alignment="CENTER_LEFT" spacing="15.0">
+         <children>
+            <Text styleClass="content-title" text="🤖 AI Helper" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="clearButton" onAction="#handleClearChat" styleClass="secondary-button" text="🗑️ Clear Chat" />
+         </children>
+      </HBox>
+      
+      <!-- Chat Area -->
+      <VBox styleClass="card" spacing="0.0" VBox.vgrow="ALWAYS">
+         <children>
+            <HBox styleClass="card-header">
+               <children>
+                  <Text styleClass="card-title" text="Chat with AI Assistant" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <ProgressIndicator fx:id="loadingIndicator" maxHeight="20.0" maxWidth="20.0" visible="false" />
+               </children>
+            </HBox>
+            <VBox styleClass="card-body" VBox.vgrow="ALWAYS">
+               <children>
+                  <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+                     <content>
+                        <TextArea fx:id="chatArea" prefHeight="400.0" style="-fx-background-color: #f8f9fa;" />
+                     </content>
+                  </ScrollPane>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+      
+      <!-- Message Input -->
+      <VBox styleClass="card" spacing="0.0">
+         <children>
+            <HBox styleClass="card-header">
+               <children>
+                  <Text styleClass="card-title" text="Type your message" />
+               </children>
+            </HBox>
+            <VBox styleClass="card-body">
+               <children>
+                  <HBox spacing="10.0">
+                     <children>
+                        <TextField fx:id="messageField" promptText="Ask me anything about your sessions..." HBox.hgrow="ALWAYS" />
+                        <Button fx:id="sendButton" onAction="#handleSendMessage" styleClass="primary-button" text="Send 📤" />
+                     </children>
+                  </HBox>
+                  
+                  <!-- Quick Examples -->
+                  <VBox spacing="5.0" style="-fx-padding: 10 0 0 0;">
+                     <children>
+                        <Text styleClass="small-text" text="💡 Try asking:" />
+                        <Text styleClass="example-text" text="• What sessions do I have today?" />
+                        <Text styleClass="example-text" text="• Get sessions for client Mohammad" />
+                        <Text styleClass="example-text" text="• Set session #123 to completed" />
+                        <Text styleClass="example-text" text="• Show me all coaches" />
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </children>
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+</VBox>

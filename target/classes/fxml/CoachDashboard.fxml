@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<ScrollPane fitToWidth="true" prefHeight="700.0" prefWidth="1200.0" styleClass="dashboard-scroll" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.controller.CoachDashboardController">
+   <content>
+      <VBox spacing="20.0" styleClass="dashboard-container">
+         <children>
+            <!-- Header -->
+            <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="toolbar">
+               <children>
+                  <Text fx:id="welcomeText" styleClass="content-title" text="Welcome, Coach" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button onAction="#handleRefresh" styleClass="secondary-button" text="🔄 Refresh" />
+                  <Button onAction="#handleLogout" styleClass="danger-button" text="🚪 Logout" />
+               </children>
+            </HBox>
+            
+            <!-- Statistics Cards -->
+            <HBox spacing="20.0">
+               <children>
+                  <VBox styleClass="stat-card" spacing="10.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Text fx:id="todaySessionsText" styleClass="stat-number" text="0" />
+                        <Text styleClass="stat-label" text="Today's Sessions" />
+                     </children>
+                  </VBox>
+                  <VBox styleClass="stat-card" spacing="10.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Text fx:id="upcomingSessionsText" styleClass="stat-number" text="0" />
+                        <Text styleClass="stat-label" text="Upcoming Sessions" />
+                     </children>
+                  </VBox>
+                  <VBox styleClass="stat-card" spacing="10.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Text fx:id="thisMonthSessionsText" styleClass="stat-number" text="0" />
+                        <Text styleClass="stat-label" text="This Month's Sessions" />
+                     </children>
+                  </VBox>
+                  <VBox styleClass="stat-card" spacing="10.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Text fx:id="monthlyEarningsText" styleClass="stat-number" text="\$0" />
+                        <Text styleClass="stat-label" text="Monthly Earnings" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            
+            <!-- Search and Filter Controls -->
+            <HBox spacing="15.0" alignment="CENTER_LEFT" styleClass="filter-bar">
+               <children>
+                  <Label text="Search Client:" styleClass="filter-label" />
+                  <TextField fx:id="clientSearchField" promptText="Enter client name..." prefWidth="200.0" styleClass="search-field" />
+                  <Label text="Filter Status:" styleClass="filter-label" />
+                  <ComboBox fx:id="statusFilterComboBox" prefWidth="150.0" styleClass="filter-combo" />
+                  <Button onAction="#handleClearFilters" styleClass="secondary-button" text="Clear" />
+               </children>
+            </HBox>
+            
+            <!-- Upcoming Sessions -->
+            <VBox styleClass="card" spacing="0.0">
+               <children>
+                  <HBox styleClass="card-header">
+                     <children>
+                        <Text styleClass="card-title" text="Upcoming Sessions" />
+                     </children>
+                  </HBox>
+                  <VBox styleClass="card-body">
+                     <children>
+                        <TableView fx:id="upcomingSessionsTable" prefHeight="250.0">
+                           <columns>
+                              <TableColumn fx:id="upcomingDateCol" prefWidth="120.0" text="Date" />
+                              <TableColumn fx:id="upcomingTimeCol" prefWidth="120.0" text="Time" />
+                              <TableColumn fx:id="upcomingClientCol" prefWidth="200.0" text="Client" />
+                              <TableColumn fx:id="upcomingPriceCol" prefWidth="100.0" text="Price" />
+                              <TableColumn fx:id="upcomingStatusCol" prefWidth="100.0" text="Status" />
+                              <TableColumn fx:id="upcomingNotesCol" prefWidth="200.0" text="Notes" />
+                           </columns>
+                        </TableView>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+            
+            <!-- Recent Sessions -->
+            <VBox styleClass="card" spacing="0.0">
+               <children>
+                  <HBox styleClass="card-header">
+                     <children>
+                        <Text styleClass="card-title" text="Recent Sessions" />
+                     </children>
+                  </HBox>
+                  <VBox styleClass="card-body">
+                     <children>
+                        <TableView fx:id="recentSessionsTable" prefHeight="250.0">
+                           <columns>
+                              <TableColumn fx:id="recentDateCol" prefWidth="120.0" text="Date" />
+                              <TableColumn fx:id="recentTimeCol" prefWidth="120.0" text="Time" />
+                              <TableColumn fx:id="recentClientCol" prefWidth="200.0" text="Client" />
+                              <TableColumn fx:id="recentPriceCol" prefWidth="100.0" text="Price" />
+                              <TableColumn fx:id="recentStatusCol" prefWidth="100.0" text="Status" />
+                              <TableColumn fx:id="recentNotesCol" prefWidth="200.0" text="Notes" />
+                           </columns>
+                        </TableView>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </children>
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+      </VBox>
+   </content>
+</ScrollPane>
+

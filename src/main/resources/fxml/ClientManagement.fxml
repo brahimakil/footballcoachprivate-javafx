@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox spacing="20.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.controller.ClientManagementController">
+   <children>
+      <!-- Header -->
+      <HBox alignment="CENTER_LEFT" spacing="20.0">
+         <children>
+            <Text styleClass="content-title" text="Client Management" />
+            <Region HBox.hgrow="ALWAYS" />
+            <TextField fx:id="searchField" promptText="Search clients..." styleClass="search-field" />
+            <Button onAction="#handleSearch" styleClass="secondary-button" text="🔍 Search" />
+            <Button onAction="#handleAddClient" styleClass="primary-button" text="➕ Add Client" />
+         </children>
+      </HBox>
+      
+      <!-- Clients Table -->
+      <VBox styleClass="card" spacing="0.0">
+         <children>
+            <HBox styleClass="card-header">
+               <children>
+                  <Text styleClass="card-title" text="All Clients" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button onAction="#handleRefresh" styleClass="secondary-button" text="🔄 Refresh" />
+               </children>
+            </HBox>
+            <VBox styleClass="card-body">
+               <children>
+                  <TableView fx:id="clientsTable" prefHeight="400.0">
+                     <columns>
+                        <TableColumn fx:id="clientIdCol" prefWidth="60.0" text="ID" />
+                        <TableColumn fx:id="clientNameCol" prefWidth="150.0" text="Name" />
+                        <TableColumn fx:id="clientAgeCol" prefWidth="60.0" text="Age" />
+                        <TableColumn fx:id="clientGenderCol" prefWidth="80.0" text="Gender" />
+                        <TableColumn fx:id="clientPhoneCol" prefWidth="120.0" text="Phone" />
+                        <TableColumn fx:id="clientEmailCol" prefWidth="180.0" text="Email" />
+                        <TableColumn fx:id="clientLoginCol" prefWidth="80.0" text="Can Login" />
+                        <TableColumn fx:id="actionsCol" prefWidth="200.0" text="Actions" />
+                     </columns>
+                  </TableView>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </children>
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+</VBox>

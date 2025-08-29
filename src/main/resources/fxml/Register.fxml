@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="CENTER" prefHeight="550.0" prefWidth="400.0" styleClass="login-container" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.controller.RegisterController">
+   <children>
+      <VBox alignment="CENTER" maxWidth="320.0" spacing="25.0" styleClass="login-form">
+         <children>
+            <!-- Header -->
+            <VBox alignment="CENTER" spacing="10.0">
+               <children>
+                  <Text fill="#2c3e50" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="login-title" text="Register Admin" />
+                  <Text fill="#7f8c8d" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="login-subtitle" text="Create a new admin account" />
+               </children>
+            </VBox>
+                        
+            <!-- Register Form -->
+            <VBox spacing="15.0">
+               <children>
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label styleClass="field-label" text="Full Name" />
+                        <TextField fx:id="fullNameField" promptText="Enter your full name" styleClass="modern-text-field" />
+                     </children>
+                  </VBox>
+                                   
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label styleClass="field-label" text="Username" />
+                        <TextField fx:id="usernameField" promptText="Choose a username" styleClass="modern-text-field" />
+                     </children>
+                  </VBox>
+                                   
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label styleClass="field-label" text="Password" />
+                        <PasswordField fx:id="passwordField" promptText="Choose a password" styleClass="modern-text-field" />
+                     </children>
+                  </VBox>
+                                   
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label styleClass="field-label" text="Confirm Password" />
+                        <PasswordField fx:id="confirmPasswordField" promptText="Confirm your password" styleClass="modern-text-field" />
+                     </children>
+                  </VBox>
+                                   
+                  <Label fx:id="errorLabel" styleClass="error-label" text="" />
+                  <Label fx:id="successLabel" styleClass="success-label" text="" />
+                                   
+                  <Button fx:id="registerButton" maxWidth="1.7976931348623157E308" onAction="#handleRegister" styleClass="primary-button" text="Register" />
+               </children>
+            </VBox>
+                        
+            <!-- Back to Login Link -->
+            <HBox alignment="CENTER" spacing="5.0">
+               <children>
+                  <Text fill="#7f8c8d" strokeType="OUTSIDE" strokeWidth="0.0" text="Already have an account?" />
+                  <Hyperlink fx:id="loginLink" onAction="#handleBackToLogin" styleClass="link" text="Login here" />
+               </children>
+            </HBox>
+         </children>
+         <padding>
+            <Insets bottom="25.0" left="30.0" right="30.0" top="25.0" />
+         </padding>
+      </VBox>
+   </children>
+</VBox>
